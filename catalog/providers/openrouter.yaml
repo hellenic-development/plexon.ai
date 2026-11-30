@@ -15,6 +15,7 @@ models:
       reserved_tokens: 32768
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-07-07"
       last_updated: "2026-07-07"
@@ -114,6 +115,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-06-09"
       last_updated: "2026-06-09"
       pricing:
@@ -397,6 +399,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2025-06-17"
       last_updated: "2025-06-17"
@@ -429,6 +432,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-05-28"
       last_updated: "2026-05-28"
@@ -487,6 +491,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2026-02-19"
@@ -504,6 +509,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2026-02-19"
@@ -521,6 +527,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-05-19"
       last_updated: "2026-05-19"
@@ -537,6 +544,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-07-21"
       last_updated: "2026-07-21"
@@ -553,6 +561,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-07-21"
       last_updated: "2026-07-21"
@@ -569,6 +578,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-08-13"
       last_updated: "2026-08-13"
@@ -878,6 +888,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-08-10"
       last_updated: "2026-08-10"
@@ -893,6 +904,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-08-21"
       last_updated: "2026-08-21"
@@ -993,6 +1005,7 @@ models:
       reserved_tokens: 4096
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2026-02-12"
@@ -1007,6 +1020,7 @@ models:
       reserved_tokens: 4096
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2026-03-18"
@@ -1265,6 +1279,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-06-12"
       last_updated: "2026-06-12"
@@ -1549,6 +1564,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2025-08-07"
       last_updated: "2025-08-07"
       pricing:
@@ -1562,6 +1578,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-10-14"
@@ -1577,6 +1594,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-10-16"
@@ -1592,6 +1610,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-08-07"
@@ -1607,6 +1626,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-08-07"
@@ -1622,6 +1642,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-10-06"
@@ -1636,6 +1657,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-11-13"
@@ -1651,6 +1673,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-11-13"
@@ -1666,6 +1689,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-11-13"
@@ -1694,6 +1718,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-12-11"
@@ -1709,6 +1734,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-12-11"
@@ -1781,6 +1807,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2026-03-05"
@@ -1808,6 +1835,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-04-23"
       last_updated: "2026-04-23"
       pricing:
@@ -1937,6 +1965,7 @@ models:
       reserved_tokens: 4096
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-08-05"
@@ -1950,6 +1979,7 @@ models:
       reserved_tokens: 4096
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-08-05"
@@ -1963,6 +1993,7 @@ models:
       reserved_tokens: 4096
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-10-29"
@@ -2007,6 +2038,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-04-16"
@@ -2050,6 +2082,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-06-10"
@@ -2162,6 +2195,7 @@ models:
       reserved_tokens: 4096
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-03-07"
@@ -2188,6 +2222,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-10-30"
@@ -2202,6 +2237,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-03-07"
@@ -2716,6 +2752,7 @@ models:
       reserved_tokens: 131072
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-08-12"
       last_updated: "2026-08-12"
@@ -2757,6 +2794,7 @@ models:
       reserved_tokens: 4096
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2025-03-12"
@@ -2793,6 +2831,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-06-24"
       last_updated: "2026-06-24"
       pricing:
@@ -2878,6 +2917,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-05-29"
       last_updated: "2026-05-29"
@@ -3083,6 +3123,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
       release_date: "2026-03-31"
@@ -3224,6 +3265,7 @@ models:
       reserved_tokens: 131072
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-08-14"
       last_updated: "2026-08-14"
@@ -3254,6 +3296,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-06-09"
       last_updated: "2026-06-09"
       pricing:
@@ -3283,6 +3326,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-04-21"
       last_updated: "2026-04-21"
@@ -3298,6 +3342,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-04-27"
       last_updated: "2026-04-27"
       pricing:
@@ -3313,6 +3358,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-04-27"
       last_updated: "2026-04-27"
@@ -3329,6 +3375,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-04-27"
       last_updated: "2026-04-27"
@@ -3372,6 +3419,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-07-08"
       last_updated: "2026-07-08"
@@ -3385,6 +3433,7 @@ models:
       reserved_tokens: 131072
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-08-19"
       last_updated: "2026-08-19"
@@ -3398,6 +3447,7 @@ models:
       reserved_tokens: 32768
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-23"
       last_updated: "2026-09-23"
@@ -3411,6 +3461,7 @@ models:
       reserved_tokens: 32768
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-23"
       last_updated: "2026-09-23"
@@ -3425,6 +3476,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-01"
       last_updated: "2026-09-01"
       pricing:
@@ -3453,6 +3505,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-22"
       last_updated: "2026-09-22"
       pricing:
@@ -3467,6 +3520,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-28"
       last_updated: "2026-09-28"
       pricing:
@@ -3525,6 +3579,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-02"
       last_updated: "2026-09-02"
@@ -3541,6 +3596,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-10-13"
       last_updated: "2026-10-13"
@@ -3682,6 +3738,7 @@ models:
       reserved_tokens: 8192
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-10-13"
       last_updated: "2026-10-13"
@@ -3697,6 +3754,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-02"
       last_updated: "2026-09-02"
@@ -3712,6 +3770,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-02"
       last_updated: "2026-09-02"
@@ -3727,6 +3786,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-10-15"
       last_updated: "2026-10-15"
@@ -3742,6 +3802,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-10-12"
       last_updated: "2026-10-12"
@@ -3887,6 +3948,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-04"
       last_updated: "2026-09-04"
       pricing:
@@ -3901,6 +3963,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-04"
       last_updated: "2026-09-04"
       pricing:
@@ -3971,6 +4034,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-29"
       last_updated: "2026-09-29"
       pricing:
@@ -3985,6 +4049,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-29"
       last_updated: "2026-09-29"
       pricing:
@@ -4056,6 +4121,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-02"
       last_updated: "2026-09-02"
@@ -4071,6 +4137,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-23"
       last_updated: "2026-09-23"
@@ -4099,6 +4166,7 @@ models:
       reserved_tokens: 943718
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-10-16"
       last_updated: "2026-10-16"
@@ -4113,6 +4181,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-11"
       last_updated: "2026-09-11"
       pricing:
@@ -4126,6 +4195,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-11"
       last_updated: "2026-09-11"
       pricing:
@@ -4160,6 +4230,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-16"
       last_updated: "2026-09-20"
@@ -4213,6 +4284,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-21"
       last_updated: "2026-09-21"
@@ -4282,6 +4354,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-08-26"
       last_updated: "2026-08-26"
@@ -4297,6 +4370,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-18"
       last_updated: "2026-09-18"
@@ -4310,6 +4384,7 @@ models:
       reserved_tokens: 131072
       supports_streaming: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-09-23"
       last_updated: "2026-09-23"
@@ -4324,6 +4399,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-11"
       last_updated: "2026-09-11"
       pricing:
@@ -4352,6 +4428,7 @@ models:
       supports_streaming: true
       supports_image: true
       supports_reasoning: true
+      thinking_always_on: true
       release_date: "2026-09-11"
       last_updated: "2026-09-11"
       pricing:
@@ -4394,6 +4471,7 @@ models:
       supports_image: true
       supports_video: true
       supports_reasoning: true
+      thinking_always_on: true
       supports_custom_temperature: true
       release_date: "2026-08-27"
       last_updated: "2026-08-27"
