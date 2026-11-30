@@ -6,7 +6,8 @@ base_url: https://openrouter.ai/api/v1
 sync:
     pinned:
         - stealth/ox-alpha
-        - inclusionai/ling-3.1-flash
+        - inclusionai/ling-3.2-flash
+        - inclusionai/lingsante-3.1-air-vl
 models:
     - id: aion-labs/aion-3.0-mini
       name: Aion-3.0-Mini
@@ -3606,7 +3607,7 @@ models:
       name: Ling 3.1 Flash
       # Hand-corrected against OpenRouter's endpoint record: 1,048,576 context
       # and 262,144 max output. The synced values (262144 / 235929) left about
-      # 26k tokens of input. Pinned above so the family filter cannot drop it.
+      # 26k tokens of input. No longer pinned: 3.2 replaced it.
       limit: 1048576
       reserved_tokens: 262144
       supports_streaming: true
@@ -3618,6 +3619,39 @@ models:
         input: 0.075
         output: 0.225
         cache_read: 0.015
+    - id: inclusionai/ling-3.2-flash
+      name: Ling 3.2 Flash
+      # Written by hand from OpenRouter's endpoint record on 2026-11-30 (the
+      # weekly sync is off): 1,048,576 context, 262,144 max output, text and
+      # pictures in. Pinned above so the family filter cannot drop it.
+      limit: 1048576
+      reserved_tokens: 262144
+      supports_streaming: true
+      supports_image: true
+      supports_reasoning: true
+      supports_custom_temperature: true
+      release_date: "2026-11-13"
+      last_updated: "2026-11-13"
+      pricing:
+        input: 0.3
+        output: 0.9
+        cache_read: 0.06
+    - id: inclusionai/lingsante-3.1-air-vl
+      name: LingSante 3.1 Air VL
+      # Written by hand from OpenRouter's endpoint record on 2026-11-30:
+      # 131,072 context, 32,768 max output, text and pictures in. Pinned above.
+      limit: 131072
+      reserved_tokens: 32768
+      supports_streaming: true
+      supports_image: true
+      supports_reasoning: true
+      supports_custom_temperature: true
+      release_date: "2026-11-26"
+      last_updated: "2026-11-26"
+      pricing:
+        input: 0.06
+        output: 0.18
+        cache_read: 0.012
     - id: inference-net/schematron-v2-small
       name: Schematron V2 Small
       limit: 128000
