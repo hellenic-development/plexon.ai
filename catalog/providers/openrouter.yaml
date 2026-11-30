@@ -6,6 +6,7 @@ base_url: https://openrouter.ai/api/v1
 sync:
     pinned:
         - stealth/ox-alpha
+        - inclusionai/ling-3.1-flash
 models:
     - id: aion-labs/aion-3.0-mini
       name: Aion-3.0-Mini
@@ -3603,8 +3604,11 @@ models:
         cache_read: 0.012
     - id: inclusionai/ling-3.1-flash
       name: Ling 3.1 Flash
-      limit: 262144
-      reserved_tokens: 235929
+      # Hand-corrected against OpenRouter's endpoint record: 1,048,576 context
+      # and 262,144 max output. The synced values (262144 / 235929) left about
+      # 26k tokens of input. Pinned above so the family filter cannot drop it.
+      limit: 1048576
+      reserved_tokens: 262144
       supports_streaming: true
       supports_reasoning: true
       supports_custom_temperature: true

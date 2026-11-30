@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-26T17:14:56Z",
+  "generated": "2026-11-30T11:10:49Z",
   "providers": [
     {
       "name": "anthropic",
@@ -6457,8 +6457,8 @@
         {
           "id": "inclusionai/ling-3.1-flash",
           "name": "Ling 3.1 Flash",
-          "limit": 262144,
-          "reserved_tokens": 235929,
+          "limit": 1048576,
+          "reserved_tokens": 262144,
           "supports_streaming": true,
           "supports_reasoning": true,
           "supports_custom_temperature": true,
@@ -7406,6 +7406,16 @@
         {
           "id": "plexon-1.0-code",
           "name": "Plexon 1.0 Code",
+          "limit": 1000000,
+          "reserved_tokens": 128000,
+          "supports_streaming": true,
+          "pricing": {
+            "is_subscription": true
+          }
+        },
+        {
+          "id": "plexon-1.0-clinical",
+          "name": "Plexon 1.0 Clinical",
           "limit": 1000000,
           "reserved_tokens": 128000,
           "supports_streaming": true,
