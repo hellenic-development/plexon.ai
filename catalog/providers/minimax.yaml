@@ -3,7 +3,7 @@ display_name: MiniMax
 compatibility: anthropic
 requires_api_key: true
 base_url: https://api.minimax.io/anthropic/v1
-default_model: minimax-m3-coding-plan
+default_model: minimax-m4-coding-plan
 models:
     - id: hailuo-2.3
       # Catalog ids and MiniMax wire ids are not the same vocabulary, and video
@@ -380,8 +380,9 @@ models:
       #
       # This measurement is also why the Plexon meta-provider's compiled PRO
       # cell carries off: it ran on minimax-m3-coding-plan when the probe was
-      # made and inherits the setting on minimax-m3.1-flash-coding-plan (same
-      # endpoint, unmeasured there). Premium resolves to Kimi K3 and is
+      # made and inherits the setting on minimax-m3.1-flash-coding-plan and on
+      # minimax-m4, which serves that cell since 2026-12-04 (same endpoint,
+      # unmeasured on both). Premium resolves to Kimi K3 and is
       # deliberately left unpinned: it reached its tool in 12 of 12 live turns
       # under managed deferral.
       tool_deferral: "off"
@@ -491,7 +492,10 @@ models:
       #
       # A premium session can still fall back to this rung, so both tiers run
       # Plexon's own managed deferral rather than a provider-side tool search.
-      default_selection: true
+      #
+      # No longer the provider's default selection: that moved to
+      # minimax-m4-coding-plan on 2026-12-04, when the vendor listed M3 as
+      # Legacy. The row stays, because saved configs and mapping rungs name it.
       sampling:
         # MiniMax publishes one pair for M3 with no thinking/non-thinking split:
         # temperature 1.0 over [0, 2], top_p 0.95 over [0, 1]. Note the ceiling
@@ -545,10 +549,11 @@ models:
     - id: minimax-m3.1-flash-coding-plan
       # GA on 2026-10-19 (minimax.io/blog/minimax-m31f), replacing the
       # MiniMax-M3.1-Flash-Preview row that served the Plexon pro cell through
-      # the admin overlay from 2026-09-28. This is now the COMPILED pro default
-      # for the Plexon Text and Plan tasks (common/api/plexon.go), so the stale
-      # overlay rows naming the preview are dropped by the drift guard and land
-      # here with no admin edit.
+      # the admin overlay from 2026-09-28. It was the compiled pro default for
+      # the Plexon Text and Plan tasks until those cells moved to a
+      # pay-as-you-go main backing, and it is the Text cell's compiled Plain
+      # backing (common/api/plexon.go): the simple replies stay on this model
+      # after the main backing moved to minimax-m4 on 2026-12-04.
       #
       # Probed the same day by the response "model" field, never the status:
       # MiniMax answers an id it does not know with MiniMax-M3 and a 200, and
@@ -567,9 +572,12 @@ models:
       # ... reasoning.effort=none is not allowed") and omitting the field still
       # returns thinking blocks. output_config.effort low/max (3 runs each),
       # the field omitted, and a top-level reasoning_effort all landed within
-      # run-to-run noise of each other (63-92 thinking tokens on one puzzle), so
-      # the entry offers Adaptive only and authors no effort levels. That is
-      # underpowered rather than disproved; a stronger probe may change it.
+      # run-to-run noise of each other (63-92 thinking tokens on one puzzle).
+      # That probe was underpowered: a real Code turn measured on 2026-10-27
+      # showed the level moves the reasoning length and the output tokens
+      # (hellenic-ai-agent docs/REMINDERS.md, Done), so the row offers Adaptive
+      # and the five levels. The menu comes from the two flags here, not from
+      # anything authored in this file.
       thinking_always_on: true
       supports_include_reasoning: true
       supports_custom_temperature: true
@@ -587,6 +595,84 @@ models:
           default: 1
           min: 0
           max: 2
+      pricing:
+        is_subscription: true
+    - id: minimax-m4
+      # MiniMax M4, released 2026-12-03 (minimax.io/blog/m4): the flagship that
+      # follows M3, on the same /anthropic/v1 endpoint. This is the
+      # pay-as-you-go row; the plan-key sibling is minimax-m4-coding-plan below
+      # and the two differ only in the bill. It is the compiled main backing of
+      # the Plexon Text, Plan, Code and Clinical cells (common/api/plexon.go).
+      #
+      # Probed 2026-12-04 on a plan key
+      # (_examples/minimaxcodingplan/contract_probe -model MiniMax-M4), read by
+      # the response "model" field and never by the status, because this
+      # gateway answers an id it does not know with MiniMax-M3 and a 200:
+      #   - the response echoes MiniMax-M4;
+      #   - thinking.type "disabled" is a 400 (2013, "requires adaptive
+      #     thinking") and an omitted field still returns a thinking block on a
+      #     question worth one, hence thinking_always_on;
+      #   - max_tokens 128000 is accepted, which is where reserved_tokens comes
+      #     from (the vendor publishes no output cap);
+      #   - output_config.effort low against max, three runs each on one short
+      #     puzzle: 77 to 85 output tokens at low, 94 to 100 at max. The ranges
+      #     do not overlap, but the puzzle is too easy to say how far the
+      #     levels part on real work;
+      #   - {"type":"tool_search"} is refused (2013, "function name is empty"),
+      #     as on M3, so supports_tool_search stays off;
+      #   - caching is automatic: the second request of a repeated 6K prefix
+      #     reported cache_read_input_tokens 6208 and input_tokens 2.
+      #
+      # Tool deferral off is INHERITED, not measured: the probe that pinned it
+      # ran on M3 (see minimax-m3 above), and the compiled Plexon chat cells
+      # that run on this row require the pin. Measure managed deferral on M4
+      # before lifting it.
+      tool_deferral: "off"
+      wire_id: MiniMax-M4
+      name: MiniMax M4
+      limit: 1000000
+      reserved_tokens: 128000
+      supports_streaming: true
+      supports_reasoning: true
+      supports_adaptive_thinking: true
+      thinking_always_on: true
+      supports_include_reasoning: true
+      # Image input probed the same day (vision_probe -model MiniMax-M4: a
+      # known fixture read in a user message and inside a tool_result). Video
+      # is the vendor reference's word (MP4, AVI, MOV, MKV), not probed.
+      supports_image: true
+      supports_video: true
+      # No supports_custom_temperature and no sampling block: the vendor
+      # reference fixes temperature at 1 and top_p at 0.95 and ignores a sent
+      # value, so there is no control to offer.
+      pricing:
+        # platform.minimax.io/docs/pricing/overview, read 2026-12-04: one band,
+        # no tier split, cached input published. cache_write is unpublished (as
+        # for M3), so it is the same 1.25x-input ratio the M3 row derives.
+        input: 0.8
+        output: 3.1
+        cache_write: 1
+        cache_read: 0.05
+    - id: minimax-m4-coding-plan
+      # Plan-key sibling of minimax-m4 above: same wire id, same endpoint, same
+      # flags, billed against the subscription. Every reading that row records
+      # was taken on a plan key, so it holds here as read.
+      #
+      # The MiniMax provider's default selection since 2026-12-04, taking over
+      # from minimax-m3-coding-plan.
+      tool_deferral: "off"
+      wire_id: MiniMax-M4
+      name: MiniMax M4 (Subscription)
+      limit: 1000000
+      reserved_tokens: 128000
+      supports_streaming: true
+      supports_reasoning: true
+      supports_adaptive_thinking: true
+      thinking_always_on: true
+      supports_include_reasoning: true
+      supports_image: true
+      supports_video: true
+      default_selection: true
       pricing:
         is_subscription: true
 sync:
@@ -614,6 +700,8 @@ sync:
         - minimax-m3-coding-plan
         - minimax-m3.1-flash
         - minimax-m3.1-flash-coding-plan
+        - minimax-m4
+        - minimax-m4-coding-plan
     excluded:
         - MiniMax-M2
         - MiniMax-M2.1
@@ -624,3 +712,4 @@ sync:
         - MiniMax-M3
         - MiniMax-M3.1-Flash
         - MiniMax-M3.1-Flash-Preview
+        - MiniMax-M4
