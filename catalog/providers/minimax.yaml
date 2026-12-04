@@ -380,11 +380,12 @@ models:
       #
       # This measurement is also why the Plexon meta-provider's compiled PRO
       # cell carries off: it ran on minimax-m3-coding-plan when the probe was
-      # made and inherits the setting on minimax-m3.1-flash-coding-plan and on
-      # minimax-m4, which serves that cell since 2026-12-04 (same endpoint,
-      # unmeasured on both). Premium resolves to Kimi K3 and is
-      # deliberately left unpinned: it reached its tool in 12 of 12 live turns
-      # under managed deferral.
+      # made, and the setting carried over to minimax-m3.1-flash-coding-plan
+      # and to minimax-m4, which serves that cell since 2026-12-04 (same
+      # endpoint). Both were measured on 2026-12-04 with this prompt and gave
+      # M3's answer; the counts are on the minimax-m4 row. Premium resolved to
+      # Kimi K3 when the probe was made and is deliberately left unpinned: it
+      # reached its tool in 12 of 12 live turns under managed deferral.
       tool_deferral: "off"
       # Frontier multimodal coding model with a 1M context window. M3 has no
       # separate "-highspeed" variant (those stop at M2.x). wire_id pins the
@@ -623,10 +624,29 @@ models:
       #   - caching is automatic: the second request of a repeated 6K prefix
       #     reported cache_read_input_tokens 6208 and input_tokens 2.
       #
-      # Tool deferral off is INHERITED, not measured: the probe that pinned it
-      # ran on M3 (see minimax-m3 above), and the compiled Plexon chat cells
-      # that run on this row require the pin. Measure managed deferral on M4
-      # before lifting it.
+      # Tool deferral off is MEASURED on this model (2026-12-04, plan key,
+      # through the deployed server; hellenic-ai-agent's
+      # .claude/skills/turn-measure/scripts/deferral-turn.js, one request in a
+      # fresh session per turn, generation blocked by a hook).
+      #   - The M3 prompt above ("Write me a song ..."), under managed
+      #     deferral: plexon_tool_search in 0 of 12 turns and
+      #     plexon_generate_music in 0 of 12. It read the human-writing skill
+      #     and wrote lyrics. 0 of 8 again at low effort, and 0 of 8 with the
+      #     MiniMax media connector off.
+      #   - Same prompt with every definition on the wire:
+      #     plexon_generate_music in 12 of 12.
+      #   - It can use the search. Asked for a picture, which no text can
+      #     stand in for, it searched and called plexon_generate_image in 8 of
+      #     8 (media connector off; with it on it called that connector's
+      #     text_to_image in 7 of 8).
+      #   - minimax-m3.1-flash-coding-plan on the same two requests, media
+      #     connector off: the song 1 of 8, the picture 8 of 8.
+      #   - What off costs: one request carried 193,135 prompt tokens (214
+      #     tools) against about 60,000 under managed deferral.
+      # So the pin is about requests a text answer can pass for, and it
+      # stays. It governs a turn on the user's own key; a Plexon mapping cell
+      # or rung carries its own tool mode, and a save there warns when that
+      # mode can hide tools from this model.
       tool_deferral: "off"
       wire_id: MiniMax-M4
       name: MiniMax M4
