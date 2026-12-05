@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-04T10:50:43Z",
+  "generated": "2026-12-04T15:21:35Z",
   "providers": [
     {
       "name": "anthropic",
@@ -1346,7 +1346,7 @@
       "compatibility": "anthropic",
       "requires_api_key": true,
       "base_url": "https://api.minimax.io/anthropic/v1",
-      "default_model": "minimax-m4-coding-plan",
+      "default_model": "minimax-m4",
       "models": [
         {
           "id": "hailuo-2.3",
@@ -1766,6 +1766,7 @@
           "thinking_always_on": true,
           "supports_include_reasoning": true,
           "tool_deferral": "off",
+          "default_selection": true,
           "pricing": {
             "input": 0.8,
             "output": 3.1,
@@ -1787,7 +1788,6 @@
           "thinking_always_on": true,
           "supports_include_reasoning": true,
           "tool_deferral": "off",
-          "default_selection": true,
           "pricing": {
             "is_subscription": true
           }

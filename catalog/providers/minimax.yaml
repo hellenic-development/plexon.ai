@@ -3,7 +3,7 @@ display_name: MiniMax
 compatibility: anthropic
 requires_api_key: true
 base_url: https://api.minimax.io/anthropic/v1
-default_model: minimax-m4-coding-plan
+default_model: minimax-m4
 models:
     - id: hailuo-2.3
       # Catalog ids and MiniMax wire ids are not the same vocabulary, and video
@@ -129,9 +129,10 @@ models:
     - id: h3-image-coding-plan
       # H3-Image renders from reference pictures: POST /v1/images/edits with
       # the prompt and 1 to 16 images (a public URL or a data URI each), an
-      # area of 1K, 2K or 4K, and no mask. It is the backing of the Plexon
-      # image_edit cell, which serves a plexon_generate_image call that
-      # carries a photo.
+      # area of 1K, 2K or 4K, and no mask. It was the pro backing of the
+      # Plexon image_edit cell, which serves a plexon_generate_image call that
+      # carries a photo, until the company's coding plan was cancelled on
+      # 2026-12-04; h3-image is that cell's backing on both sides since.
       #
       # The wire id is the qualified "MiniMax-H3-Image". A coding-plan (Token
       # Plan) key is accepted for it: measured 2026-11-11, HTTP 200 in 15.6 s,
@@ -293,8 +294,11 @@ models:
       pricing: {}
     - id: asr-1.0-coding-plan
       # See the wire_id comment on hailuo-2.3-coding-plan above: the plan
-      # suffix is internal, the bare id goes on the wire. This is the compiled
-      # Plexon Transcribe backing, on every plan like Speech.
+      # suffix is internal, the bare id goes on the wire. This was the compiled
+      # Plexon Transcribe pro backing until the company's coding plan was
+      # cancelled on 2026-12-04; asr-1.0 above is that cell's backing on both
+      # sides since. The row stays for a stored mapping or a person's own
+      # plan key.
       wire_id: asr-1.0
       name: MiniMax ASR 1.0 (Subscription)
       base_url: https://api.minimax.io/v1
@@ -379,12 +383,13 @@ models:
       # one fewer inference step to get wrong.
       #
       # This measurement is also why the Plexon meta-provider's compiled PRO
-      # cell carries off: it ran on minimax-m3-coding-plan when the probe was
-      # made, and the setting carried over to minimax-m3.1-flash-coding-plan
-      # and to minimax-m4, which serves that cell since 2026-12-04 (same
-      # endpoint). Both were measured on 2026-12-04 with this prompt on their
-      # own key and gave M3's answer there; as a Plexon backing M4 did not.
-      # The counts are on the minimax-m4 row. Premium resolved to
+      # cell carried off until 2026-12-04: it ran on minimax-m3-coding-plan
+      # when the probe was made, and the setting carried over to
+      # minimax-m3.1-flash-coding-plan and to minimax-m4, which serves that
+      # cell since 2026-12-04 (same endpoint). Both were measured on
+      # 2026-12-04 with this prompt on their own key and gave M3's answer
+      # there; as a Plexon backing M4 did not, and the compiled cells went
+      # back to Auto that day. The counts are on the minimax-m4 row. Premium resolved to
       # Kimi K3 when the probe was made and is deliberately left unpinned: it
       # reached its tool in 12 of 12 live turns under managed deferral.
       tool_deferral: "off"
@@ -553,9 +558,10 @@ models:
       # MiniMax-M3.1-Flash-Preview row that served the Plexon pro cell through
       # the admin overlay from 2026-09-28. It was the compiled pro default for
       # the Plexon Text and Plan tasks until those cells moved to a
-      # pay-as-you-go main backing, and it is the Text cell's compiled Plain
-      # backing (common/api/plexon.go): the simple replies stay on this model
-      # after the main backing moved to minimax-m4 on 2026-12-04.
+      # pay-as-you-go main backing, and the Text cell's compiled Plain backing
+      # (common/api/plexon.go) until the company's coding plan was cancelled
+      # on 2026-12-04. The simple replies stay on this model, on the
+      # pay-as-you-go row minimax-m3.1-flash above.
       #
       # Probed the same day by the response "model" field, never the status:
       # MiniMax answers an id it does not know with MiniMax-M3 and a 200, and
@@ -602,7 +608,10 @@ models:
     - id: minimax-m4
       # MiniMax M4, released 2026-12-03 (minimax.io/blog/m4): the flagship that
       # follows M3, on the same /anthropic/v1 endpoint. This is the
-      # pay-as-you-go row; the plan-key sibling is minimax-m4-coding-plan below
+      # pay-as-you-go row and, since 2026-12-04, the provider's default
+      # selection: the plan row below held that for a few hours, until the
+      # owner said the company's own coding plan is cancelled and MiniMax is
+      # paid per token. The plan-key sibling is minimax-m4-coding-plan below
       # and the two differ only in the bill. It is the compiled main backing of
       # the Plexon Text, Plan, Code and Clinical cells (common/api/plexon.go).
       #
@@ -668,6 +677,7 @@ models:
       # is the vendor reference's word (MP4, AVI, MOV, MKV), not probed.
       supports_image: true
       supports_video: true
+      default_selection: true
       # No supports_custom_temperature and no sampling block: the vendor
       # reference fixes temperature at 1 and top_p at 0.95 and ignores a sent
       # value, so there is no control to offer.
@@ -684,8 +694,9 @@ models:
       # flags, billed against the subscription. Every reading that row records
       # was taken on a plan key, so it holds here as read.
       #
-      # The MiniMax provider's default selection since 2026-12-04, taking over
-      # from minimax-m3-coding-plan.
+      # It was the MiniMax provider's default selection for a few hours on
+      # 2026-12-04, between minimax-m3-coding-plan and minimax-m4 above. The
+      # row stays for people who hold a plan key of their own.
       tool_deferral: "off"
       wire_id: MiniMax-M4
       name: MiniMax M4 (Subscription)
@@ -698,7 +709,6 @@ models:
       supports_include_reasoning: true
       supports_image: true
       supports_video: true
-      default_selection: true
       pricing:
         is_subscription: true
 sync:
